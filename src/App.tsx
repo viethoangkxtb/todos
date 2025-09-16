@@ -131,11 +131,12 @@ const toggleAll = () => {
       <div className="main">
         <div className="input-container">
           <div 
-            className={`chevron ${allCompleted ? 'all-completed' : 'not-all-completed'}`}
-            onClick={() => {
-    setInputExpanded(!inputExpanded)
-    toggleAll()   // ✅ thêm dòng này
-  }}
+              tabIndex={0}
+              className={`chevron ${allCompleted ? 'all-completed' : 'not-all-completed'}`}
+              onClick={() => {
+              setInputExpanded(!inputExpanded)
+              toggleAll()   // ✅ thêm dòng này
+            }}
           >
             ❯
           </div>

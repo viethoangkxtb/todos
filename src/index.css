@@ -56,7 +56,10 @@ body {
 
 .chevron {
   position: absolute;
-  left: 15px;
+  left: -18px;
+  top: 15.5px;
+  height: 60%;
+  width: 14.5%;
   font-size: 22px;
   cursor: pointer;
   transition: transform 0.2s ease, color 0.2s ease;
@@ -64,10 +67,18 @@ body {
   user-select: none;
   transform: rotate(90deg);
   color: #949494; /* mặc định khi chưa chọn tất cả */
+  outline: none; /* bỏ outline mặc định */
+  outline-offset: 4px;
+  padding: 10px 10px 10px 30px
 }
 
 .chevron.all-completed {
   color: #484848; /* khi đã chọn tất cả */
+}
+.chevron:focus {
+  border: 2px solid #D18383; /* viền rõ ràng */
+  outline: none;             /* bỏ outline mặc định */
+  outline-offset: 4px;
 }
 
 .new-todo {
@@ -319,6 +330,12 @@ body {
 
 .filters button.selected {
   border-color: #ce4646;
+}
+
+.filters button:focus {
+  box-shadow: 0 0 10px 3px rgba(209, 82, 82, 0.6);
+  border-color: #D15252;
+  outline: none; /* optional: bỏ viền mặc định */
 }
 
 .clear-completed {
