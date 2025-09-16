@@ -133,10 +133,16 @@ const toggleAll = () => {
           <div 
               tabIndex={0}
               className={`chevron ${allCompleted ? 'all-completed' : 'not-all-completed'}`}
-              onClick={() => {
-              setInputExpanded(!inputExpanded)
-              toggleAll()   // ✅ thêm dòng này
-            }}
+              onClick={(e) => {
+      e.stopPropagation(); // ✅ ngăn bubble focus/blur lên cha
+      // setInputExpanded(!inputExpanded);
+      toggleAll();
+    }
+    
+  }
+  onFocus={(e) => {
+      e.stopPropagation(); // ✅ ngăn container bị coi là focus
+    }}
           >
             ❯
           </div>

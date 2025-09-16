@@ -49,9 +49,16 @@ body {
   transition: border-color 0.2s ease;
 }
 
-.input-container:focus-within {
-  border-color: #af2f2f; /* Màu đỏ khi focus */
-  /* border-bottom: none; Giữ bottom trong suốt */
+/* .input-container:focus-within {
+  border-color: #af2f2f;
+} */
+
+.chevron:focus {
+  outline: 2px solid #af2f2f;
+}
+
+.new-todo:focus {
+  outline: 2px solid #af2f2f;
 }
 
 .chevron {
@@ -69,7 +76,8 @@ body {
   color: #949494; /* mặc định khi chưa chọn tất cả */
   outline: none; /* bỏ outline mặc định */
   outline-offset: 4px;
-  padding: 10px 10px 10px 30px
+  padding: 10px 10px 10px 30px;
+  border: 2px solid transparent ;
 }
 
 .chevron.all-completed {
