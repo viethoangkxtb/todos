@@ -171,7 +171,7 @@ const toggleAll = () => {
                       className="toggle"
                       checked={todo.completed}
                       onChange={() => toggleTodo(todo.id)}
-                      placeholder='checkbox'
+                      aria-label="New todo"
                     />
                     {todo.editing ? (
                       <input
@@ -181,7 +181,7 @@ const toggleAll = () => {
                         onKeyDown={(e) => handleEditKeyDown(e, todo.id)}
                         onBlur={(e) => handleEditBlur(e, todo.id)}
                         autoFocus
-                        placeholder='checkbox'
+                        aria-label="edit-input"
                       />
                     ) : (
                       <span 
