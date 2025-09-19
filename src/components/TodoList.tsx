@@ -21,8 +21,18 @@ function TodoList({
   setTodos,
 }: Props) {
   return (
-    <div className="todo-list-container">
-      <ul className="todo-list">
+    <div
+      className="
+        relative border border-[#e6e6e6] border-t-0
+        before:content-[''] before:absolute before:z-[-2]
+        before:left-2 before:right-2 before:h-[5px] before:-bottom-[10px]
+        before:bg-white before:shadow-[0_1px_1px_rgba(0,0,0,0.2)]
+        after:content-[''] after:absolute after:z-[-1]
+        after:left-1 after:right-1 after:h-[5px] after:-bottom-[6px]
+        after:bg-white after:border after:border-[#e6e6e6] after:border-t-0
+      "
+    >
+      <ul className="list-none m-0 p-0">
         {todos.map(todo => (
           <TodoItem
             key={todo.id}

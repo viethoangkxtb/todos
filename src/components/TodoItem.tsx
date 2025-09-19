@@ -20,7 +20,7 @@ function TodoItem({
   setTodos,
 }: Props) {
 
-  function handleEditKeyDown (e: React.KeyboardEvent<HTMLInputElement>) {
+  function handleEditKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Enter') {
       const value = e.currentTarget.value.trim()
       if (value.length <= 1) return
@@ -29,7 +29,7 @@ function TodoItem({
     }
   }
 
-  function handleEditBlur (e: React.FocusEvent<HTMLInputElement>) {
+  function handleEditBlur(e: React.FocusEvent<HTMLInputElement>) {
     const value = e.target.value.trim()
     if (value.length <= 1) {
       setTodos(prev =>
@@ -47,7 +47,11 @@ function TodoItem({
   }
 
   return (
-    <li className={`todo-item ${todo.completed ? 'completed' : ''}`}>
+    <li
+      className={`relative text-2xl border-b border-[#ededed] bg-white transition-colors duration-200 
+    ${todo.completed ? "completed" : ""} 
+    last:border-b-0`}
+    >
       <div className={`todo-content ${todo.editing ? 'editing' : ''}`}>
         <input
           type="checkbox"
