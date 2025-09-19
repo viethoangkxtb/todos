@@ -4,5 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "/todos/", // 👈 thêm dòng này cho đúng tên repo
   plugins: [react(), tailwindcss()],
 })
