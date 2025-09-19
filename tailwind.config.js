@@ -1,14 +1,10 @@
-/** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
-    "./src/**/*.{js,jsx,ts,tsx}", // Đảm bảo bao gồm các file React
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {
-      colors: {
-        'custom-red': '#af4448', // Thêm màu tùy chỉnh cho tiêu đề
-      },
-    },
+    extend: {},
   },
   plugins: [],
 }
