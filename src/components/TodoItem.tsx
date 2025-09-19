@@ -19,7 +19,8 @@ function TodoItem({
   originalText,
   setTodos,
 }: Props) {
-  const handleEditKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+
+  function handleEditKeyDown (e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Enter') {
       const value = e.currentTarget.value.trim()
       if (value.length <= 1) return
@@ -28,7 +29,7 @@ function TodoItem({
     }
   }
 
-  const handleEditBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+  function handleEditBlur (e: React.FocusEvent<HTMLInputElement>) {
     const value = e.target.value.trim()
     if (value.length <= 1) {
       setTodos(prev =>

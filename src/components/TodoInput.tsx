@@ -20,7 +20,8 @@ function TodoInput({
   inputRef,
   hasTodos
 }: Props) {
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+
+  function handleKeyDown (e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Enter') {
       const ok = addTodo(e.currentTarget.value)
       if (ok) e.currentTarget.value = ''

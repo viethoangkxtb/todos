@@ -28,7 +28,7 @@ function App() {
 
   const allCompleted = todos.length > 0 && todos.every(todo => todo.completed)
 
-  const addTodo = (text: string) => {
+  function addTodo (text: string) {
     if (text.trim().length <= 1) return
     const newTodo: Todo = {
       id: Date.now().toString(),
@@ -40,7 +40,7 @@ function App() {
     return true
   }
 
-  const toggleTodo = (id: string) => {
+  function toggleTodo (id: string) {
     setTodos(
       todos.map(todo =>
         todo.id === id ? { ...todo, completed: !todo.completed } : todo
@@ -48,11 +48,11 @@ function App() {
     )
   }
 
-  const deleteTodo = (id: string) => {
+  function deleteTodo (id: string) {
     setTodos(todos.filter(todo => todo.id !== id))
   }
 
-  const editTodo = (id: string, newText: string) => {
+  function editTodo (id: string, newText: string) {
     setTodos(
       todos.map(todo =>
         todo.id === id ? { ...todo, text: newText, editing: false } : todo
@@ -60,7 +60,7 @@ function App() {
     )
   }
 
-  const startEditing = (id: string, textEdit1: string) => {
+  function startEditing (id: string, textEdit1: string) {
     setOriginalText(textEdit1)
     setTodos(
       todos.map(todo =>
@@ -71,7 +71,7 @@ function App() {
     )
   }
 
-  const clearCompleted = () => {
+  function clearCompleted () {
     setTodos(todos.filter(todo => !todo.completed))
   }
 
@@ -83,7 +83,7 @@ function App() {
 
   const remainingCount = todos.filter(todo => !todo.completed).length
 
-  const toggleAll = () => {
+  function toggleAll () {
     const allCompleted = todos.every(todo => todo.completed)
     setTodos(todos.map(todo => ({ ...todo, completed: !allCompleted })))
   }
